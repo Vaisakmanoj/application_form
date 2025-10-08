@@ -1,0 +1,43 @@
+{% extends 'base3.html' %}
+{% block content %}
+{% load static %} 
+
+<div class="container mt-4" style="text-align: center;">
+    <h1>{{ book.title }}</h1>
+    <div class="row justify-content-center">
+        
+        
+        <div class="col-md-4 mb-4">
+            <img src="{{ book.book_demo.url }}" style="height: 450px; width: 348px;" class="img-fluid" alt="{{ book.title }}">
+        </div>
+        
+        
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body text-start">
+                    <h5 class="card-title">{{ book.title }}</h5>
+                    <p class="card-text">{{ book.author }}</p>
+                    <p class="card-text">Book left: {{ book.count }}</p>
+                    <p class="card-text">Price: RS.{{ book.price }}</p>
+                    
+                    <a href="{% url 'addtocart' book.id %}" class="btn btn-info">ADD TO CART</a><br><br>
+                    
+                    <a href="{% url 'checkout' %}" class="btn btn-info">BUY NOW</a><br><br>
+                    {% if book.count > 0 %}
+                        <a href="{% url 'rent_book' book.id %}" class="btn btn-info">RENT</a>
+                    {% else %}
+                        <p class="text-danger">Out of Stock</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+    {% if book.book_demo %}
+        <p><strong>Demo:</strong> <a href="{{ book.book_demo.url }}">Download</a></p>
+    {% endif %}
+
+    <a href="{% url 'book_search' %}">Back to search</a>
+{% endblock %}

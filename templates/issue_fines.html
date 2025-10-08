@@ -1,0 +1,39 @@
+<div class="container mt-4">
+    <h2>Overdue Rentals</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Book</th>
+                <th>Rental Date</th>
+                <th>Fine</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rental in overdue_rentals %}
+            <tr>
+                <td>{{ rental.user.username }}</td>
+                <td>{{ rental.book.title }}</td>
+                <td>{{ rental.rental_date }}</td>
+                <td>
+                    {% if rental.check_overdue %}
+                        ${{ rental.fine }}
+                    {% else %}
+                        No fine
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center">No overdue rentals.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <form method="post" action="">
+        {% csrf_token %}
+        <label for="fine">Fine Amount:</label>
+        <input type="text" name="fine" value="{{ rental.fine }}">
+        <button type="submit">Issue Fine</button>
+    </form>
+</div>

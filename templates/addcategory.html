@@ -1,0 +1,42 @@
+{% extends 'base2.html' %}
+{% block content %}
+<div class="container form-container-sm  " style="max-width: 400px;">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <form action="{% url 'addcategory' %}" method="post">
+                {% csrf_token %}
+
+                <div class="form-group row">
+                    
+                    <h4 class="col-sm-12 text-center" style="margin-top: 15%;">ADD GENRE</h4><br><br><br>
+                    
+                   
+                        <input type="text" name="cname" class="form-control" placeholder="enter genre">
+                        <div class="col-sm-12 text-center"><br></div>
+                    
+                    <div class="col-sm-12 text-center">
+                        <input type="submit" value="Submit" class="btn btn-primary btn-lg" style="width: 50%;">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% if messages %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            {% for message in messages %}
+            <div class="alert alert-danger alert-dismissible fade show text-center" role="alert">
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+{% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,43 @@
+
+{% extends 'base3.html' %}
+{% block content %}
+{% load static %} 
+
+    
+<div class="container-fluid bg-success py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-4 text-white mb-3 animated slideInDown">Don't judge a book by its cover</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">Tempor erat elitr rebum at clita diam amet diam et eos erat ipsum lorem sit</p>
+                <div class="position-relative w-75 mx-auto animated slideInDown ">
+                    <form method="get">
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-primary rounded-pill py-2 px-4 position-absolute top-0 end-0 me-2 " style="margin-top: 7px;">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if books is not None %}
+    <h2>BOOK</h2>
+    <ul>
+        {% for book in books %}
+            <li>
+                <div class="alert alert-success alert-dismissible">
+                    
+                    <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a> by {{ book.author }} - Rs.{{ book.price }}
+                    
+                  </div>
+            
+                
+            </li>
+        {% empty %}
+            <li>No books found.</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+ {% endblock %}

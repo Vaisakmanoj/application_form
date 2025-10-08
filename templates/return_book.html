@@ -1,0 +1,57 @@
+{% extends 'base3.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5">
+    <div class="row">
+        
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="{% url 'viewprofile' %}" class="list-group-item list-group-item-action ">
+                    Profile
+                </a>
+                
+                <a href="#" class="list-group-item list-group-item-action">
+                    Edit Profile
+                </a>
+                <a href="{% url 'purchase_history' %}" class="list-group-item list-group-item-action">View Purchase History</a>
+                <a href="{% url 'rental_history' %}" class="list-group-item list-group-item-action active">View Rental History</a>
+                <a href="{% url 'resetpassword' %}" class="list-group-item list-group-item-action">
+                    Change Password
+                </a>
+                <a href="{% url 'home' %}" class="list-group-item list-group-item-action" style="color: red;">
+                    Logout
+                </a>
+            </div>
+        </div>
+
+        
+        <div class="col-md-9">
+            
+            
+            
+            
+            <h2>Return Book</h2>
+            <p>Are you sure you want to return the book <strong>{{ rental.book.title }}</strong>?</p>
+            <p>Due date: {{ rental.return_date }}</p>
+
+            {% if rental.fine > 0 %}
+            <p>Fine: Rs{{ rental.fine }}</p>
+            {% endif %}
+
+            <form method="post">
+                 {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Return Book</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+

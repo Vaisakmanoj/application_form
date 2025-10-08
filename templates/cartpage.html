@@ -1,0 +1,61 @@
+{% extends 'base3.html' %}
+{% block content %}
+{% load static %} 
+
+<div class="container mt-4">
+  <h2>CART</h2>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ITEM</th>
+          <th>NAME</th>
+          <th>AUTHOR</th>
+          
+          <th>PRICE</th>
+          <th>QTY</th>
+          
+          <th>ACTION</th>
+          
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in crtkey %}
+        <tr>
+          <td><img src="{{ c.c_prdt.book_demo.url }}" style="max-width: 70px;" class="img-fluid"></td>
+          <td>{{ c.c_prdt.title }}</td>
+          <td>{{ c.c_prdt.author }}</td>
+          
+          <td>Rs. {{ c.c_prdt.price }}</td>
+          <td>
+            <form method="POST" action="{% url 'cartpage' %}">
+              {% csrf_token %}
+              <div class="input-group">
+                <button type="submit" name="action" value="decrement" class="btn btn-sm btn-danger">&lt;</button>
+                <input type="hidden" name="cart_item_id" value="{{ c.id }}">
+                <span class="input-group-text">{{ c.c_qty }}</span>
+                <button type="submit" name="action" value="increment" class="btn btn-sm btn-danger">&gt;</button>
+              </div>
+            </form>
+          </td>
+          
+          <td><a href="{% url 'removefromcart' c.id %}" class="btn btn-info">remove</a></td>
+          
+        </tr>
+        {% endfor %}
+        <tr>
+          <td colspan="5" class="text-right"><strong>GRAND TOTAL:</strong></td>
+          <td><strong>Rs. {{ totalkey }}</strong></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="text-center">
+    <a href="{% url 'checkout3' %}" class="btn btn-success">Checkout</a>
+  </div>
+</div>
+
+
+
+  {% endblock %}

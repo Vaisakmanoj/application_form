@@ -1,0 +1,43 @@
+{% extends 'base2.html' %}
+{% block content %}
+
+<div class="container mt-3">
+    <h2 class="text-center mb-4">BOOK COLLECTIONS</h2>
+    
+    <div class="table-responsive" style="max-width: 90%; margin: 0 auto;">
+        <table class="table table-sm table-bordered table-striped table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">TITLE</th>
+                    <th scope="col">AUTHOR</th>
+                    <th scope="col">COUNT</th>
+                    <th scope="col">PRICE</th>
+                    <th scope="col">BOOK</th>
+                    <th scope="col">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in crkey %}
+                <tr>
+                    <td>{{ c.title }}</td>
+                    <td>{{ c.author }}</td>
+                    <td>{{ c.count }}</td>
+                    <td>{{ c.price }}</td>
+                    <td>
+                        {% if c.book_demo %}
+                            <a href="{{ c.book_demo.url }}" class="btn btn-danger btn-sm">VIEW</a>
+                        {% else %}
+                            NO BOOKS HERE..
+                        {% endif %}    
+                    </td>
+                    <td>
+                        <a href="{% url 'editbook' c.id %}" class="btn btn-primary btn-sm">EDIT</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

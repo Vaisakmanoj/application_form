@@ -1,0 +1,112 @@
+{% extends 'base3.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5">
+    <div class="row">
+        
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="{% url 'viewprofile' %}" class="list-group-item list-group-item-action active">
+                    Profile
+                </a>
+                <a href="{% url 'editprofile' %}" class="list-group-item list-group-item-action">
+                    Edit Profile
+                </a>
+                
+                <a href="{% url 'purchase_history' %}" class="list-group-item list-group-item-action">View Purchase History</a>
+
+
+                <a href="{% url 'rental_history' %}" class="list-group-item list-group-item-action">View Rental History</a>
+                <a href="{% url 'resetpassword' %}" class="list-group-item list-group-item-action">
+                    Change Password
+                </a>
+                <a href="{% url 'home' %}" class="list-group-item list-group-item-action" style="color: red;">
+                    Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="col-md-9">
+            {% if messages %}
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                 {% for message in messages %}
+                    <div class="alert alert-danger alert-dismissible fade show text-center" role="alert">
+                         {{ message }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+                {% endif %}
+            <div class="card mx-auto" style="max-width: 600px;">
+                <div class="card-header">
+                    <h5 class="card-title text-center">YOUR PROFILE</h5>
+    
+                    <div class="col-md-4 text-center">
+                        {% if skey.t_pht %}
+                            <img src="{{ skey.t_pht.url }}" class="img-fluid mb-3 rounded-circle " style="max-width: 150px; margin-left: 100px;" alt="Photo">
+                        {% else %}
+                            <p class="text-muted">No photo available</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        
+                        <div class="col-md-8">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <strong>NAME</strong>
+                                </div>
+                                <div class="col-md-6">
+                                   {{ skey.t_user.get_full_name }}
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <strong>EMAIL</strong>
+                                </div>
+                                <div class="col-md-6">
+                                    {{ skey.t_user.email }}
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <strong>USERNAME</strong>
+                                </div>
+                                <div class="col-md-6">
+                                    {{ skey.t_user.username }}
+                                </div>
+                            </div>
+                            
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <strong>AGE</strong>
+                                </div>
+                                <div class="col-md-6">
+                                    {{ skey.t_age }}
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <strong>PHONE</strong>
+                                </div>
+                                <div class="col-md-6">
+                                    {{ skey.t_phnno }}
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

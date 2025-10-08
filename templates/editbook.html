@@ -1,0 +1,87 @@
+{% extends 'base2.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+  .background-image {
+    background-image: url('{% static "images/background.jpg" %}'); 
+    background-size: cover;
+    background-position: center;
+    padding: 20px 0;
+  }
+
+  .form-container {
+    background: rgba(255, 255, 255, 0.9); 
+    border-radius: 10px;
+    padding: 20px;
+    margin: auto;
+  }
+
+  @media (max-width: 576px) {
+    .form-container {
+      padding: 15px;
+    }
+  }
+</style>
+
+<div class="background-image">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-6">
+                <div class="form-container shadow">
+                    <form action="{% url 'updatebook' crskey.id %}" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <h4 class="text-center mb-4"><u>EDIT NOW</u></h4>
+
+                        <div class="form-group row">
+                            <label for="bname" class="col-sm-4 col-form-label">BOOK NAME</label>
+                            <div class="col-sm-8">
+                                <input type="text" id="bname" name="bname" class="form-control" value="{{ crskey.title }}">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="au" class="col-sm-4 col-form-label">AUTHOR</label>
+                            <div class="col-sm-8">
+                                <input type="text" id="au" name="au" class="form-control" value="{{ crskey.author }}">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="cnt" class="col-sm-4 col-form-label">BOOK QUANTITY</label>
+                            <div class="col-sm-8">
+                                <input type="text" id="cnt" name="cnt" class="form-control" value="{{ crskey.count }}">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="price" class="col-sm-4 col-form-label">PRICE</label>
+                            <div class="col-sm-8">
+                                <input type="text" id="price" name="price" class="form-control" value="{{ crskey.price }}">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="ub" class="col-sm-4 col-form-label">UPLOAD BOOK</label>
+                            <div class="col-sm-8">
+                                <input type="file" id="ub" name="ub" class="form-control-file">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="view-book" class="col-sm-4 col-form-label">VIEW BOOK</label>
+                            <div class="col-sm-8">
+                                {% if crskey.book_demo %}
+                                    <a href="{{ crskey.book_demo.url }}" target="_blank" class="btn btn-primary btn-sm mt-2">VIEW</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-sm-12 text-center">
+                                <input type="submit" value="Edit Now" class="btn btn-danger btn-lg">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

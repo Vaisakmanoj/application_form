@@ -1,0 +1,61 @@
+{% extends 'base3.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5">
+    <div class="row">
+        
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="{% url 'viewprofile' %}" class="list-group-item list-group-item-action">
+                    Profile
+                </a>
+                <a href="{% url 'editprofile' %}" class="list-group-item list-group-item-action">
+                    Edit Profile
+                </a>
+                <a href="{% url 'purchase_history' %}" class="list-group-item list-group-item-action active">
+                    View Purchase History
+                </a>
+                <a href="{% url 'rental_history' %}" class="list-group-item list-group-item-action">View Rental History</a>
+                <a href="{% url 'resetpassword' %}" class="list-group-item list-group-item-action">
+                    Change Password
+                </a>
+                <a href="{% url 'home' %}" class="list-group-item list-group-item-action" style="color: red;">
+                    Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="col-md-9">
+            <div class="container mt-4">
+                <h2 class="text-center text-primary mb-4">Purchase History</h2>
+                {% if history %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered">
+                        <thead class="thead-dark">
+                            <tr class="text-center">
+                                <th>Book Title</th>
+                                <th>Quantity</th>
+                                <th>Purchase Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in history %}
+                            <tr class="text-center">
+                                <td>{{ record.book.title }}</td>
+                                <td>{{ record.quantity }}</td>
+                                <td>{{ record.purchase_date }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center">No purchase history available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

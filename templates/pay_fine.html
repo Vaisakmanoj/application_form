@@ -1,0 +1,46 @@
+{% extends 'base3.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5">
+    <div class="row">
+        
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="{% url 'viewprofile' %}" class="list-group-item list-group-item-action ">
+                    Profile
+                </a>
+                
+                <a href="#" class="list-group-item list-group-item-action">
+                    Edit Profile
+                </a>
+                <a href="{% url 'purchase_history' %}" class="list-group-item list-group-item-action">View Purchase History</a>
+                <a href="{% url 'rental_history' %}" class="list-group-item list-group-item-action active">View Rental History</a>
+                <a href="{% url 'resetpassword' %}" class="list-group-item list-group-item-action">
+                    Change Password
+                </a>
+                <a href="{% url 'home' %}" class="list-group-item list-group-item-action" style="color: red;">
+                    Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Profile Card and Rental History -->
+        <div class="col-md-9">
+            
+            
+            
+            <!-- Rental History Table -->
+            <h2>Pay Fine</h2>
+            <p>You have a fine of <strong>${{ rental.fine }}</strong> for the late return of the book <strong>{{ rental.book.title }}</strong>.</p>
+            
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Pay Fine</button>
+            </form>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}
+

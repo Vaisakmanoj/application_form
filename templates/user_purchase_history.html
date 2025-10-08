@@ -1,0 +1,31 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h4 class="text-center">Purchase History for {{ user.username }}</h4><br>
+    <div class="table-responsive">
+        {% if history %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Quantity</th>
+                    <th>Purchase Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in history %}
+                <tr>
+                    <td>{{ record.book.title }}</td>
+                    <td>{{ record.quantity }}</td>
+                    <td>{{ record.purchase_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-center">No purchase history available.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

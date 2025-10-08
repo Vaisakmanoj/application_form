@@ -1,0 +1,23 @@
+{% extends 'base3.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Report Damage or Loss</h2>
+    <p>You are reporting that the book <strong>{{ rental.book.title }}</strong> has been damaged or lost.</p>
+    
+    
+    <p>Book Price: Rs. <strong>{{ rental.book.price }}</strong></p>
+    
+    
+    <p>Damage or Loss Fine: Rs. <strong>200</strong></p>
+    
+    
+    <p>Total Amount to Pay: Rs. <strong>{{ rental.book.price|add:"200" }}</strong></p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirm Damage or Loss</button>
+        <a href="{% url 'rental_history' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base3.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Apply Damage/Loss Fine</h2>
+    <p>You are about to apply a damage/loss fine of Rs. {{ rental.damage_loss_fine_amount }} to the return fine.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-warning">Apply Fine</button>
+        <a href="{% url 'rental_history' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

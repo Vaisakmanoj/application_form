@@ -1,0 +1,78 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h4 class="text-center text-primary">{{ user.username }}</h4><br>
+    <div class="table-responsive" style="padding-left: 5%; padding-right: 5%;">
+        {% if rentals %}
+        <table class="table table-hover table-bordered text-center align-middle">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Book Title</th>
+                    <th>Rental Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                    <th>Reported as Damaged/Lost</th> 
+                    <th>Fine (Rs.)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rental in rentals %}
+                <tr>
+                    <td>{{ rental.book.title }}</td>
+                    <td>{{ rental.rental_date|date:"d M Y" }}</td>
+                    <td>{{ rental.return_date|date:"d M Y" }}</td>
+                    <td>
+                        {% if rental.returned %}
+                            <span class="badge badge-success">Returned</span>
+                        {% else %}
+                            <span class="badge badge-danger">Not Returned</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if rental.reported_damage_or_lost %}
+                            <span class="badge badge-danger">Damaged/Lost</span>
+                        {% else %}
+                            <span class="badge badge-secondary">Not Reported</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if rental.reported_damage_or_lost and not rental.damage_loss_fine_paid %}
+                            <span class="badge badge-warning">Total Fine: Rs. {{ rental.damage_loss_fine_amount|default:"0.00" }}</span>
+                        {% elif rental.fine > 0 and not rental.fine_paid %}
+                            <span class="badge badge-danger">Return Fine Due: Rs. {{ rental.fine|default:"0.00" }}</span>
+                        {% elif rental.fine_paid or rental.damage_loss_fine_paid %}
+                            <span class="badge badge-success">
+                                Fine Paid: Rs. {{ rental.fine|default:"0.00"|add:rental.damage_loss_fine_amount|default:"0.00" }}
+                            </span>
+                        {% else %}
+                            <span class="badge badge-info">No Fine</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not rental.returned and not rental.reported_damage_or_lost %}
+                            <a href="{% url 'send_reminder' rental.id %}" class="btn btn-warning btn-sm">Send Reminder</a>
+                        {% else %}
+                            <span class="badge badge-secondary">No Action Needed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-center text-primary"><b>No rental records for this person.</b></p>
+        {% endif %}
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                {% for message in messages %}
+                <div class="alert alert-danger mt-5 text-center">
+                    <h5>{{ message }}</h5>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

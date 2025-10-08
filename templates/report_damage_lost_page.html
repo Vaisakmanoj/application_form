@@ -1,0 +1,35 @@
+{% extends 'base3.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="{% url 'viewprofile' %}" class="list-group-item list-group-item-action">
+                    Profile
+                </a>
+                <a href="{% url 'editprofile' %}" class="list-group-item list-group-item-action">
+                    Edit Profile
+                </a>
+                <a href="{% url 'purchase_history' %}" class="list-group-item list-group-item-action">View Purchase History</a>
+                <a href="{% url 'rental_history' %}" class="list-group-item list-group-item-action active">View Rental History</a>
+                <a href="{% url 'resetpassword' %}" class="list-group-item list-group-item-action">Change Password</a>
+                <a href="{% url 'home' %}" class="list-group-item list-group-item-action" style="color: red;">Logout</a>
+            </div>
+        </div>
+
+        
+        <div class="container mt-5">
+            <h2>Report Damaged or Lost Book</h2>
+            <p>You're about to report that the following book is damaged or lost:</p>
+            <p><strong>Book:</strong> {{ rental.book.title }}</p>
+            <p><strong>Damage/Lost Fine:</strong> Rs. {{ damage_fine }}</p>
+        
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Confirm Report</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

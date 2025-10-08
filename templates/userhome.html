@@ -1,0 +1,55 @@
+{% extends 'base3.html' %}
+{% block content %}
+{% load static %} 
+
+
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            {% for message in messages %}
+            <div class="alert alert-danger mt-5 text-center">
+                <h5>{{ message }}</h5>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+
+
+<div class="container mt-4" style="text-align: center;">
+    <h2 style="text-align: center; color: blue;">{{ category.c_name }}</h2>
+    <div class="row">
+        {% for product in crikey %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="{{ product.book_demo.url }}" style="height: 450px; width: 338px;" class="card-img-top" alt="{{ product.title }}">
+                <div class="card-body">
+                    <h5 class="card-title" style="text-align: center;">{{ product.title }}</h5>
+                    <p class="card-text" style="text-align: center;">{{ product.author }}</p>
+                    <p class="card-text" style="text-align: center;">Book left: {{ product.count }}</p>
+                    <p class="card-text" style="text-align: center;">Price: RS.{{ product.price }}</p>
+                    
+                    <a href="{% url 'addtocart' product.id %}" class="btn btn-info">ADD TO CART</a>
+                    
+                    <a href="{% url 'checkout' %}" class="btn btn-info">BUY NOW</a>
+                    
+                    
+                    {% if product.count > 0 %}
+                        <a href="{% url 'rent_book' product.id %}" class="btn btn-info">RENT</a>
+                    {% else %}
+                        <p class="text-danger">Out of Stock</p>
+                    {% endif %}
+  
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+  </div>
+  
+
+
+
+  {% endblock %}
+    
